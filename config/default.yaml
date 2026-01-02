@@ -1,0 +1,90 @@
+# Arbitrage Bot Configuration
+# Default configuration file
+
+environment: development
+debug: true
+
+# Exchange configurations
+exchanges:
+  binance:
+    enabled: true
+    api_key_env: ARB_BOT_BINANCE_API_KEY
+    api_secret_env: ARB_BOT_BINANCE_API_SECRET
+    testnet: true
+    rate_limit: 10
+    timeout_ms: 5000
+    symbols:
+      - BTC/USDT
+      - ETH/USDT
+      - SOL/USDT
+
+  coinbase:
+    enabled: false
+    api_key_env: ARB_BOT_COINBASE_API_KEY
+    api_secret_env: ARB_BOT_COINBASE_API_SECRET
+    passphrase_env: ARB_BOT_COINBASE_PASSPHRASE
+    testnet: true
+    rate_limit: 5
+    timeout_ms: 5000
+    symbols:
+      - BTC/USDT
+      - ETH/USDT
+
+# Risk management
+risk:
+  max_position_size: 10000
+  max_total_exposure: 100000
+  max_single_trade: 5000
+  max_daily_loss: 1000
+  max_drawdown_pct: 0.05
+  max_consecutive_losses: 5
+  max_slippage_pct: 0.005
+  min_profit_threshold: 0.001
+  max_execution_time_ms: 5000
+  max_trades_per_minute: 10
+  max_trades_per_hour: 100
+  max_exchange_concentration: 0.4
+  max_asset_concentration: 0.3
+
+# Trading configuration
+trading:
+  paper_trading: true
+  initial_capital: 10000
+  enabled_strategies:
+    - cross_exchange
+  cross_exchange_min_spread_pct: 0.002
+  triangular_min_profit_pct: 0.001
+  default_order_type: limit_ioc
+  order_timeout_ms: 3000
+  retry_attempts: 2
+  price_staleness_ms: 5000
+  orderbook_depth: 10
+
+# Logging
+logging:
+  level: INFO
+  format: json
+  log_dir: logs
+  max_size_mb: 10
+  backup_count: 10
+  trade_log: true
+  error_log: true
+
+# Redis
+redis:
+  url: redis://localhost:6379
+  max_connections: 10
+
+# Database
+database:
+  url: postgresql://localhost:5432/arbitrage
+  pool_size: 5
+  pool_max_overflow: 10
+
+# Monitoring
+monitoring:
+  prometheus_port: 8080
+  health_check_port: 8081
+  slack_webhook_env: SLACK_WEBHOOK_URL
+  telegram_token_env: TELEGRAM_BOT_TOKEN
+  telegram_chat_id_env: TELEGRAM_CHAT_ID
