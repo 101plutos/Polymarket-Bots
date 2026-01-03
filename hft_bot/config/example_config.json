@@ -1,0 +1,83 @@
+{
+    "bot": {
+        "name": "HFT Bot",
+        "version": "1.0.0",
+        "mode": "paper",
+        "numa_node": -1,
+        "enable_warmup": true
+    },
+    
+    "network": {
+        "data_feeds": [
+            {
+                "name": "primary",
+                "type": "websocket",
+                "host": "stream.example.com",
+                "port": 443,
+                "path": "/ws/market",
+                "symbols": ["BTC-USD", "ETH-USD"],
+                "reconnect_interval_ms": 1000
+            }
+        ],
+        "execution": {
+            "type": "rest",
+            "host": "api.example.com",
+            "port": 443,
+            "rate_limit_per_second": 100
+        },
+        "kernel_bypass": {
+            "enabled": false,
+            "driver": "dpdk",
+            "interface": "eth0"
+        }
+    },
+    
+    "strategy": {
+        "type": "market_making",
+        "parameters": {
+            "max_position": 1000,
+            "min_order_size": 1,
+            "max_order_size": 100,
+            "max_spread_bps": 10,
+            "min_edge_bps": 1,
+            "imbalance_threshold": 0.3,
+            "imbalance_levels": 3,
+            "quote_age_max_ms": 100
+        }
+    },
+    
+    "risk": {
+        "max_daily_loss": 10000.0,
+        "max_position_value": 100000.0,
+        "max_orders_per_second": 100,
+        "circuit_breaker": {
+            "enabled": true,
+            "loss_threshold": 5000.0,
+            "cooldown_seconds": 300
+        }
+    },
+    
+    "logging": {
+        "level": "INFO",
+        "file": "logs/hft_bot.log",
+        "max_size_mb": 100,
+        "backup_count": 5,
+        "log_trades": true,
+        "log_orders": true,
+        "log_latency": true
+    },
+    
+    "monitoring": {
+        "metrics_port": 9090,
+        "health_check_port": 8080,
+        "latency_histogram_buckets": [100, 500, 1000, 5000, 10000, 50000, 100000]
+    },
+    
+    "performance": {
+        "cpu_affinity": [0, 1, 2, 3],
+        "realtime_priority": 99,
+        "huge_pages": true,
+        "lock_memory": true,
+        "prefault_memory": true
+    }
+}
