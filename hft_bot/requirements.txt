@@ -1,0 +1,27 @@
+# HFT Bot Python Dependencies
+# For strategy development, backtesting, and simulation
+
+# Core dependencies (no version pinning for compatibility)
+numpy>=1.20.0
+pandas>=1.3.0
+
+# Optional: WebSocket for live data feeds
+websockets>=10.0
+
+# Optional: HTTP client for REST APIs
+httpx>=0.23.0
+
+# Optional: Message serialization
+orjson>=3.6.0
+
+# Optional: Visualization
+matplotlib>=3.4.0
+
+# Optional: Performance profiling
+py-spy>=0.3.0
+
+# Development dependencies
+pytest>=7.0.0
+pytest-benchmark>=4.0.0
+black>=22.0.0
+mypy>=0.950
